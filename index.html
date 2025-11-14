@@ -1,242 +1,915 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8" />
-<title>Scrivener 3 Shortcuts</title>
-<style>
-  body { font-family: sans-serif; padding: 2rem; }
-  input { padding: 0.5rem; width: 300px; margin-bottom: 1rem; }
-  table { border-collapse: collapse; width: 100%; }
-  th, td { border: 1px solid #ccc; padding: 8px; }
-  th { background: #f0f0f0; text-align: left; }
-  tr.hide { display: none; }
-  tr.pinned { background: #fffbe6; } { display: none; }
-</style>
-</head>
-<body>
-<h1>Scrivener 3 Keyboard Shortcuts</h1>
-<input id="filter" type="text" placeholder="Search shortcuts…" oninput="filterTable()" />
-<table id="shortcuts">
-<thead>
-<tr><th>Shortcut</th><th>Action</th><th>Fav</th></tr>
-</thead>
-<tbody>
-<tr><td>⌘ 0</td><td>View&gt;Outline&gt;Collapse All</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌘ 0</td><td>View&gt;Outline&gt;Collapse All to Current Level</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ 0</td><td>Format&gt;Style&gt;No Style</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ 1</td><td>View&gt;Document</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ 1</td><td>Format&gt;Style&gt;Centered Text</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ 2</td><td>View&gt;Corkboard</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ 2</td><td>Format&gt;Style&gt;Block Quote</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ 3</td><td>View&gt;Outline</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ 3</td><td>Format&gt;Style&gt;Caption</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ 4</td><td>Navigate&gt;Go To&gt;Selection</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ 4</td><td>Format&gt;Style&gt;Heading 1</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ 5</td><td>Documents&gt;Take Snapshot</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⇧⌘ 5</td><td>Documents&gt;Take Snapshot With Title</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ 5</td><td>Format&gt;Style&gt;Heading 2</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌘ 8</td><td>Insert&gt;Footnote</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ 8</td><td>Format&gt;Scriptwriting&gt;Script Mode - Screenplay</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ 9</td><td>View&gt;Outline&gt;Expand All</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ -</td><td>Format&gt;Font&gt;Smaller</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌘ -</td><td>Window&gt;Zoom</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌥⌘ -</td><td>Window&gt;Zoom All</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ ;</td><td>Edit&gt;Spelling and Grammar&gt;Check Document Now</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ :</td><td>Edit&gt;Spelling and Grammar&gt;Show Spelling and Grammar</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ ‘</td><td>View&gt;Editor Layout&gt;No Split</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ “</td><td>View&gt;Editor Layout&gt;Split Vertically</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⇧⌘ )</td><td>Window&gt;Layouts&gt;Manage Layouts…</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ [</td><td>Navigate&gt;Backward in Document History</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ [</td><td>Navigate&gt;Backward in History</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ {</td><td>Format&gt;Paragraph&gt;Align Left</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ }</td><td>Format&gt;Paragraph&gt;Align Right</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ ,</td><td>Scrivener&gt;Preferences…</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ ,</td><td>Project&gt;Project Settings…</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ |</td><td>Format&gt;Paragraph&gt;Center</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ |</td><td>Format&gt;Paragraph&gt;Justify</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⇧⌘ *</td><td>Insert&gt;Comment</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ \</td><td>Edit&gt;Spelling and Grammar&gt;Check Spelling While Typing</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌘ ←</td><td>Edit&gt;Move&gt;Move Left</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ ←</td><td>Format&gt;Paragraph&gt;Decrease Indents</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌥⌘ ←</td><td>Format&gt;Paragraph&gt;Decrease First Line Indent</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ ←</td><td>Format&gt;Lists&gt;Previous List Style</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌘ →</td><td>Edit&gt;Move&gt;Move Right</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ →</td><td>Format&gt;Paragraph&gt;Increase Indents</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌥⌘ →</td><td>Format&gt;Paragraph&gt;Increase First Line Indent</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ →</td><td>Format&gt;Lists&gt;Next List Style</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌘ ↑</td><td>Edit&gt;Move&gt;Move Up</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ ↑</td><td>Navigate&gt;Go To&gt;Previous Document</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌥⌘ ↑</td><td>Navigate&gt;Scroll Up</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌘ ↓</td><td>Edit&gt;Move&gt;Move Down</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ ↓</td><td>Navigate&gt;Go To&gt;Next Document</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌥⌘ ↓</td><td>Navigate&gt;Scroll Down</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃ ⇥</td><td>Navigate&gt;Next View</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ +</td><td>Format&gt;Font&gt;Bigger</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ &lt;</td><td>View&gt;Zoom&gt;Zoom Out</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ =</td><td>View&gt;Editor Layout&gt;Split Horizontally</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌘ =</td><td>Window&gt;Zoom to Fit Screen</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ ></td><td>View&gt;Zoom&gt;Zoom In</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ ⌘</td><td>Edit&gt;Start Dictation</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃ ⎋</td><td>Edit&gt;Completions&gt;Complete Document Title</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥ ⎋</td><td>Edit&gt;Completions&gt;Complete</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌘ ␠</td><td>Edit&gt;Emoji and Symbols</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ ␠</td><td>Insert&gt;Break&gt;Non-Breaking Space</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ ⮐</td><td>Insert&gt;Break&gt;Line Break</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ A</td><td>Edit&gt;Select&gt;Select Current Text</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⇧⌘ A</td><td>Insert&gt;Inline Annotation</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ A</td><td>Edit&gt;Select All</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ B</td><td>View&gt;Hide Binder</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌥⌘ B</td><td>Navigate&gt;Binder</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⇧⌘ B</td><td>Project&gt;Show Project Bookmarks</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⇧⌘ B</td><td>Project&gt;Show Project Bookmarks as Quick Reference</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ B</td><td>Format&gt;Font&gt;Bold</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ C</td><td>Format&gt;Font&gt;Copy Font</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌘ C</td><td>Format&gt;Paragraph&gt;Copy Paragraph Attributes</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⇧⌘ C</td><td>Format&gt;Color…</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌥⌘ C</td><td>Format&gt;Copy Formatting</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ C</td><td>Edit&gt;Copy&gt;Copy Special Without Comments and Footnotes</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⇧⌘ D</td><td>Insert&gt;Current Date &amp; Time</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ D</td><td>Documents&gt;Duplicate&gt;With Subdocuments and Unique Title</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⇧⌘ D</td><td>Documents&gt;Duplicate&gt;With Subdocuments</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌥⌘ E</td><td>Navigate&gt;Left Editor</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⇧⌘ E</td><td>File&gt;Import Files…</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ E</td><td>File&gt;Compile…</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ E</td><td>Edit&gt;Find&gt;Use Selection For Find</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⇧⌘ F</td><td>Edit&gt;Find&gt;Search in Project</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌥⌘ F</td><td>Edit&gt;Find&gt;Find by Formatting…</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌘ F</td><td>View&gt;Enter Full Screen</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ F</td><td>View&gt;Enter Composition Mode</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ F</td><td>Edit&gt;Find&gt;Find…</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌥ F</td><td>Insert&gt;Inline Footnote</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌥ G</td><td>Edit&gt;Find&gt;Quick Search</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⇧⌘ G</td><td>Edit&gt;Find&gt;Find Previous</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⇧⌘ G</td><td>Edit&gt;Find&gt;Find Next Formatting</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌥⌘ G</td><td>Edit&gt;Find&gt;Find Previous Formatting</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ G</td><td>Edit&gt;Find&gt;Find Next</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌥⌘ H</td><td>Navigate&gt;Notes</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⇧⌘ H</td><td>Format&gt;Highlight&gt;Highlight Text</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ H</td><td>Scrivener&gt;Hide Scrivener</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ H</td><td>Scrivener&gt;Hide Others</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ I</td><td>View&gt;Hide Inspector</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌥⌘ I</td><td>Navigate&gt;Synopsis</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⇧⌘ I</td><td>Documents&gt;Duplicate&gt;Set Synopsis from Main Text</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ I</td><td>Format&gt;Font&gt;Italic</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⇧⌘ I</td><td>File&gt;Export Files…</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌥⌘ J</td><td>Navigate&gt;Metadata</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ J</td><td>Edit&gt;Find&gt;Jump to Selection</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌘ K</td><td>View&gt;Corkboard Options&gt;Show Keyword Colors</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌥⌘ K</td><td>Navigate&gt;Comments and Footnotes</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⇧⌘ K</td><td>Project&gt;Show Project Keywords</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ K</td><td>Documents&gt;Split&gt;At Selection</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ K</td><td>Documents&gt;Split&gt;With Selection as Title</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌘ L</td><td>Edit&gt;Writing Tools&gt;Linguistic Focus…</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ L</td><td>Navigate&gt;Lock in Place</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌥⌘ L</td><td>Navigate&gt;Keywords</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ L</td><td>Edit&gt;Link To Document&gt;New Link…</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌥⌘ M</td><td>Navigate&gt;Snapshots</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ M</td><td>Window&gt;Minimize</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ M</td><td>Window&gt;Minimize All</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌥⌘ N</td><td>Navigate&gt;Bookmarks</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ N</td><td>Project&gt;New Text</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ N</td><td>Project&gt;New Folder</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⇧⌘ N</td><td>Project&gt;New From Template&gt;Character Sketch</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⇧⌘ N</td><td>File&gt;New Project…</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ O</td><td>File&gt;Open…</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⇧⌘ P</td><td>View&gt;Text Editing&gt;Show Page View</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌘ P</td><td>View&gt;Corkboard Options&gt;Show Label Colors Along Edges</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⇧⌘ P</td><td>File&gt;Page Setup…</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ P</td><td>File&gt;Print Current Document…</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌥⌘ Q</td><td>Window&gt;Float Quick Reference Panels</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ Q</td><td>Scrivener&gt;Quit and Close Windows</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ Q</td><td>Scrivener&gt;Quit Scrivener</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⇧⌘ R</td><td>View&gt;Text Editing&gt;Hide Format Bar</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ R</td><td>Navigate&gt;Reveal in Binder</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌘ R</td><td>Navigate&gt;Go To&gt;Enclosing Group</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌥⌘ R</td><td>Navigate&gt;Right Editor</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ R</td><td>View&gt;Text Editing&gt;Show Ruler</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌘ S</td><td>View&gt;Corkboard Options&gt;Show Status Stamps</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⇧⌘ S</td><td>Project&gt;Statistics…</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃ S</td><td>Format&gt;Style&gt;Show Styles Panel</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ S</td><td>File&gt;Save and Rebuild Search Indexes</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⇧⌘ S</td><td>File&gt;Save As…</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ S</td><td>File&gt;Save</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌘ T</td><td>View&gt;Text Editing&gt;Typewriter Scrolling</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌥⌘ T</td><td>Navigate&gt;Header Bar Title</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⇧⌘ T</td><td>Project&gt;Show Project Targets</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⇧⌘ T</td><td>Documents&gt;Autofill&gt;Set Selected Text as Title</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ T</td><td>Format&gt;Font&gt;Show Fonts</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ U</td><td>Format&gt;Font&gt;Underline&gt;Single</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⇧⌘ V</td><td>Edit&gt;Paste</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ V</td><td>Format&gt;Font&gt;Paste Font</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌘ V</td><td>Format&gt;Paragraph&gt;Paste Paragraph Attributes</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌃⌥⌘ V</td><td>Format&gt;Paste Formatting</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⇧⌘ W</td><td>File&gt;Close Project and Clear Interface Settings</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⇧⌘ W</td><td>File&gt;Close Project</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌥⌘ W</td><td>File&gt;Close All</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ W</td><td>File&gt;Close Window</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⇧⌘ Y</td><td>Format&gt;Style&gt;Pop Up Styles Menu</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ Y</td><td>Insert&gt;Bibliography/Citations…</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-<tr><td>⌘ Z</td><td>Edit&gt;Undo Typing</td><td><input type="checkbox" onchange="togglePin(this)"></td></tr>
-</tbody>
-</table>
-<script>
-function filterTable() {
-  const q = document.getElementById('filter').value.toLowerCase();
-  const rows = document.querySelectorAll('#shortcuts tbody tr');
-  rows.forEach(r => {
-    const text = r.innerText.toLowerCase();
-    r.classList.toggle('hide', !text.includes(q));
-  });
-}
-function togglePin(cb){
-  const row = cb.closest('tr');
-  const tbody = row.parentNode;
-  const id = row.children[0].innerText + '|' + row.children[1].innerText;
-  let pinnedList = JSON.parse(localStorage.getItem('pinnedShortcuts') || '[]');
+  <head>
+    <meta charset="UTF-8"/>
+    <title>Scrivener 3 Shortcuts</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 2rem;
+      }
+      input {
+        padding: 0.5rem;
+        width: 300px;
+        margin-bottom: 1rem;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      td,
+      th {
+        border: 1px solid #ccc;
+        padding: 8px;
+      }
+      th {
+        background: #f0f0f0;
+        text-align: left;
+      }
+      tr.hide {
+        display: none;
+      }
+      tr.pinned {
+        background: #fffbe6;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Scrivener 3 Keyboard Shortcuts</h1>
+    <input id="filter" type="text" placeholder="Search shortcuts…" oninput="filterTable()"/>
+    <table id="shortcuts">
+      <thead>
+        <tr>
+          <th>Shortcut</th>
+          <th>Action</th>
+          <th>Fav</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>⌘ 0</td>
+          <td>View&gt;Outline&gt;Collapse All</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌘ 0</td>
+          <td>View&gt;Outline&gt;Collapse All to Current Level</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ 0</td>
+          <td>Format&gt;Style&gt;No Style</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ 1</td>
+          <td>View&gt;Document</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ 1</td>
+          <td>Format&gt;Style&gt;Centered Text</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ 2</td>
+          <td>View&gt;Corkboard</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ 2</td>
+          <td>Format&gt;Style&gt;Block Quote</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ 3</td>
+          <td>View&gt;Outline</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ 3</td>
+          <td>Format&gt;Style&gt;Caption</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ 4</td>
+          <td>Navigate&gt;Go To&gt;Selection</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ 4</td>
+          <td>Format&gt;Style&gt;Heading 1</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ 5</td>
+          <td>Documents&gt;Take Snapshot</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⇧⌘ 5</td>
+          <td>Documents&gt;Take Snapshot With Title</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ 5</td>
+          <td>Format&gt;Style&gt;Heading 2</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌘ 8</td>
+          <td>Insert&gt;Footnote</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ 8</td>
+          <td>Format&gt;Scriptwriting&gt;Script Mode - Screenplay</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ 9</td>
+          <td>View&gt;Outline&gt;Expand All</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ -</td>
+          <td>Format&gt;Font&gt;Smaller</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌘ -</td>
+          <td>Window&gt;Zoom</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌥⌘ -</td>
+          <td>Window&gt;Zoom All</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ ;</td>
+          <td>Edit&gt;Spelling and Grammar&gt;Check Document Now</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ :</td>
+          <td>Edit&gt;Spelling and Grammar&gt;Show Spelling and Grammar</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ ‘</td>
+          <td>View&gt;Editor Layout&gt;No Split</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ “</td>
+          <td>View&gt;Editor Layout&gt;Split Vertically</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⇧⌘ )</td>
+          <td>Window&gt;Layouts&gt;Manage Layouts…</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ [</td>
+          <td>Navigate&gt;Backward in Document History</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ [</td>
+          <td>Navigate&gt;Backward in History</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ {</td>
+          <td>Format&gt;Paragraph&gt;Align Left</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ }</td>
+          <td>Format&gt;Paragraph&gt;Align Right</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ ,</td>
+          <td>Scrivener&gt;Preferences…</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ ,</td>
+          <td>Project&gt;Project Settings…</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ |</td>
+          <td>Format&gt;Paragraph&gt;Center</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ |</td>
+          <td>Format&gt;Paragraph&gt;Justify</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⇧⌘ *</td>
+          <td>Insert&gt;Comment</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ \</td>
+          <td>Edit&gt;Spelling and Grammar&gt;Check Spelling While Typing</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌘ ←</td>
+          <td>Edit&gt;Move&gt;Move Left</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ ←</td>
+          <td>Format&gt;Paragraph&gt;Decrease Indents</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌥⌘ ←</td>
+          <td>Format&gt;Paragraph&gt;Decrease First Line Indent</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ ←</td>
+          <td>Format&gt;Lists&gt;Previous List Style</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌘ →</td>
+          <td>Edit&gt;Move&gt;Move Right</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ →</td>
+          <td>Format&gt;Paragraph&gt;Increase Indents</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌥⌘ →</td>
+          <td>Format&gt;Paragraph&gt;Increase First Line Indent</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ →</td>
+          <td>Format&gt;Lists&gt;Next List Style</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌘ ↑</td>
+          <td>Edit&gt;Move&gt;Move Up</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ ↑</td>
+          <td>Navigate&gt;Go To&gt;Previous Document</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌥⌘ ↑</td>
+          <td>Navigate&gt;Scroll Up</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌘ ↓</td>
+          <td>Edit&gt;Move&gt;Move Down</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ ↓</td>
+          <td>Navigate&gt;Go To&gt;Next Document</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌥⌘ ↓</td>
+          <td>Navigate&gt;Scroll Down</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃ ⇥</td>
+          <td>Navigate&gt;Next View</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ +</td>
+          <td>Format&gt;Font&gt;Bigger</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ &lt;</td>
+          <td>View&gt;Zoom&gt;Zoom Out</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ =</td>
+          <td>View&gt;Editor Layout&gt;Split Horizontally</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌘ =</td>
+          <td>Window&gt;Zoom to Fit Screen</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ ></td>
+          <td>View&gt;Zoom&gt;Zoom In</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ ⌘</td>
+          <td>Edit&gt;Start Dictation</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃ ⎋</td>
+          <td>Edit&gt;Completions&gt;Complete Document Title</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥ ⎋</td>
+          <td>Edit&gt;Completions&gt;Complete</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌘ ␠</td>
+          <td>Edit&gt;Emoji and Symbols</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ ␠</td>
+          <td>Insert&gt;Break&gt;Non-Breaking Space</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ ⮐</td>
+          <td>Insert&gt;Break&gt;Line Break</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ A</td>
+          <td>Edit&gt;Select&gt;Select Current Text</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⇧⌘ A</td>
+          <td>Insert&gt;Inline Annotation</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ A</td>
+          <td>Edit&gt;Select All</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ B</td>
+          <td>View&gt;Hide Binder</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌥⌘ B</td>
+          <td>Navigate&gt;Binder</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⇧⌘ B</td>
+          <td>Project&gt;Show Project Bookmarks</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⇧⌘ B</td>
+          <td>Project&gt;Show Project Bookmarks as Quick Reference</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ B</td>
+          <td>Format&gt;Font&gt;Bold</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ C</td>
+          <td>Format&gt;Font&gt;Copy Font</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌘ C</td>
+          <td>Format&gt;Paragraph&gt;Copy Paragraph Attributes</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⇧⌘ C</td>
+          <td>Format&gt;Color…</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌥⌘ C</td>
+          <td>Format&gt;Copy Formatting</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ C</td>
+          <td>Edit&gt;Copy&gt;Copy Special Without Comments and Footnotes</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⇧⌘ D</td>
+          <td>Insert&gt;Current Date &amp; Time</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ D</td>
+          <td>Documents&gt;Duplicate&gt;With Subdocuments and Unique Title</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⇧⌘ D</td>
+          <td>Documents&gt;Duplicate&gt;With Subdocuments</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌥⌘ E</td>
+          <td>Navigate&gt;Left Editor</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⇧⌘ E</td>
+          <td>File&gt;Import Files…</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ E</td>
+          <td>File&gt;Compile…</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ E</td>
+          <td>Edit&gt;Find&gt;Use Selection For Find</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⇧⌘ F</td>
+          <td>Edit&gt;Find&gt;Search in Project</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌥⌘ F</td>
+          <td>Edit&gt;Find&gt;Find by Formatting…</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌘ F</td>
+          <td>View&gt;Enter Full Screen</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ F</td>
+          <td>View&gt;Enter Composition Mode</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ F</td>
+          <td>Edit&gt;Find&gt;Find…</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌥ F</td>
+          <td>Insert&gt;Inline Footnote</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌥ G</td>
+          <td>Edit&gt;Find&gt;Quick Search</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⇧⌘ G</td>
+          <td>Edit&gt;Find&gt;Find Previous</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⇧⌘ G</td>
+          <td>Edit&gt;Find&gt;Find Next Formatting</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌥⌘ G</td>
+          <td>Edit&gt;Find&gt;Find Previous Formatting</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ G</td>
+          <td>Edit&gt;Find&gt;Find Next</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌥⌘ H</td>
+          <td>Navigate&gt;Notes</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⇧⌘ H</td>
+          <td>Format&gt;Highlight&gt;Highlight Text</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ H</td>
+          <td>Scrivener&gt;Hide Scrivener</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ H</td>
+          <td>Scrivener&gt;Hide Others</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ I</td>
+          <td>View&gt;Hide Inspector</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌥⌘ I</td>
+          <td>Navigate&gt;Synopsis</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⇧⌘ I</td>
+          <td>Documents&gt;Duplicate&gt;Set Synopsis from Main Text</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ I</td>
+          <td>Format&gt;Font&gt;Italic</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⇧⌘ I</td>
+          <td>File&gt;Export Files…</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌥⌘ J</td>
+          <td>Navigate&gt;Metadata</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ J</td>
+          <td>Edit&gt;Find&gt;Jump to Selection</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌘ K</td>
+          <td>View&gt;Corkboard Options&gt;Show Keyword Colors</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌥⌘ K</td>
+          <td>Navigate&gt;Comments and Footnotes</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⇧⌘ K</td>
+          <td>Project&gt;Show Project Keywords</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ K</td>
+          <td>Documents&gt;Split&gt;At Selection</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ K</td>
+          <td>Documents&gt;Split&gt;With Selection as Title</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌘ L</td>
+          <td>Edit&gt;Writing Tools&gt;Linguistic Focus…</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ L</td>
+          <td>Navigate&gt;Lock in Place</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌥⌘ L</td>
+          <td>Navigate&gt;Keywords</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ L</td>
+          <td>Edit&gt;Link To Document&gt;New Link…</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌥⌘ M</td>
+          <td>Navigate&gt;Snapshots</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ M</td>
+          <td>Window&gt;Minimize</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ M</td>
+          <td>Window&gt;Minimize All</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌥⌘ N</td>
+          <td>Navigate&gt;Bookmarks</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ N</td>
+          <td>Project&gt;New Text</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ N</td>
+          <td>Project&gt;New Folder</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⇧⌘ N</td>
+          <td>Project&gt;New From Template&gt;Character Sketch</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⇧⌘ N</td>
+          <td>File&gt;New Project…</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ O</td>
+          <td>File&gt;Open…</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⇧⌘ P</td>
+          <td>View&gt;Text Editing&gt;Show Page View</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌘ P</td>
+          <td>View&gt;Corkboard Options&gt;Show Label Colors Along Edges</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⇧⌘ P</td>
+          <td>File&gt;Page Setup…</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ P</td>
+          <td>File&gt;Print Current Document…</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌥⌘ Q</td>
+          <td>Window&gt;Float Quick Reference Panels</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ Q</td>
+          <td>Scrivener&gt;Quit and Close Windows</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ Q</td>
+          <td>Scrivener&gt;Quit Scrivener</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⇧⌘ R</td>
+          <td>View&gt;Text Editing&gt;Hide Format Bar</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ R</td>
+          <td>Navigate&gt;Reveal in Binder</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌘ R</td>
+          <td>Navigate&gt;Go To&gt;Enclosing Group</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌥⌘ R</td>
+          <td>Navigate&gt;Right Editor</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ R</td>
+          <td>View&gt;Text Editing&gt;Show Ruler</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌘ S</td>
+          <td>View&gt;Corkboard Options&gt;Show Status Stamps</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⇧⌘ S</td>
+          <td>Project&gt;Statistics…</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃ S</td>
+          <td>Format&gt;Style&gt;Show Styles Panel</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ S</td>
+          <td>File&gt;Save and Rebuild Search Indexes</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⇧⌘ S</td>
+          <td>File&gt;Save As…</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ S</td>
+          <td>File&gt;Save</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌘ T</td>
+          <td>View&gt;Text Editing&gt;Typewriter Scrolling</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌥⌘ T</td>
+          <td>Navigate&gt;Header Bar Title</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⇧⌘ T</td>
+          <td>Project&gt;Show Project Targets</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⇧⌘ T</td>
+          <td>Documents&gt;Autofill&gt;Set Selected Text as Title</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ T</td>
+          <td>Format&gt;Font&gt;Show Fonts</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ U</td>
+          <td>Format&gt;Font&gt;Underline&gt;Single</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⇧⌘ V</td>
+          <td>Edit&gt;Paste</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ V</td>
+          <td>Format&gt;Font&gt;Paste Font</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌘ V</td>
+          <td>Format&gt;Paragraph&gt;Paste Paragraph Attributes</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌃⌥⌘ V</td>
+          <td>Format&gt;Paste Formatting</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⇧⌘ W</td>
+          <td>File&gt;Close Project and Clear Interface Settings</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⇧⌘ W</td>
+          <td>File&gt;Close Project</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌥⌘ W</td>
+          <td>File&gt;Close All</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ W</td>
+          <td>File&gt;Close Window</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⇧⌘ Y</td>
+          <td>Format&gt;Style&gt;Pop Up Styles Menu</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ Y</td>
+          <td>Insert&gt;Bibliography/Citations…</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+        <tr>
+          <td>⌘ Z</td>
+          <td>Edit&gt;Undo Typing</td>
+          <td><input type="checkbox" onchange="togglePin(this)"></td>
+        </tr>
+      </tbody>
+    </table>
+    <script>
+      function filterTable() {
+        const q = document
+          .getElementById('filter')
+          .value
+          .toLowerCase();
+        const rows = document.querySelectorAll('#shortcuts tbody tr');
+        rows.forEach(r => {
+          const text = r
+            .innerText
+            .toLowerCase();
+          r
+            .classList
+            .toggle('hide', !text.includes(q));
+        });
+      }
+      function togglePin(cb) {
+        const row = cb.closest('tr');
+        const tbody = row.parentNode;
+        const id = row
+          .children[0]
+          .innerText + '|' + row
+          .children[1]
+          .innerText;
+        let pinnedList = JSON.parse(localStorage.getItem('pinnedShortcuts') || '[]');
 
-  if(cb.checked){
-    row.classList.add('pinned');
-    tbody.prepend(row);
-    if(!pinnedList.includes(id)) pinnedList.push(id);
-  } else {
-    row.classList.remove('pinned');
-    pinnedList = pinnedList.filter(x => x !== id);
-    tbody.append(row);
-  }
-  localStorage.setItem('pinnedShortcuts', JSON.stringify(pinnedList));
-}(cb){
-  const row = cb.closest('tr');
-  const tbody = row.parentNode;
-  if(cb.checked){ row.classList.add('pinned'); tbody.prepend(row); }
-  else{
-    const rows=[...tbody.querySelectorAll('tr')].filter(r=>!r.querySelector('input:checked'));
-    row.classList.remove('pinned'); tbody.append(row);
-  }
-}
-window.addEventListener('DOMContentLoaded', function(){
-  // Restore pinned rows
-  const pinnedList = JSON.parse(localStorage.getItem('pinnedShortcuts') || '[]');
-  const rows = [...document.querySelectorAll('#shortcuts tbody tr')];
-  const tbody = document.querySelector('#shortcuts tbody');
-  rows.forEach(r => {
-    const id = r.children[0].innerText + '|' + r.children[1].innerText;
-    if(pinnedList.includes(id)){
-      r.classList.add('pinned');
-      r.querySelector('input[type="checkbox"]').checked = true;
-      tbody.prepend(r);
-    }
-  });
-  sortTable(1);
-});, function(){ sortTable(1); });
-function sortTable(col){
-  const tbody=document.querySelector('#shortcuts tbody');
-  const rows=[...tbody.querySelectorAll('tr')];
-  const pinned=rows.filter(r=>r.classList.contains('pinned'));
-  const normal=rows.filter(r=>!r.classList.contains('pinned'));
-  normal.sort((a,b)=>a.children[col].innerText.localeCompare(b.children[col].innerText));
-  [...pinned,...normal].forEach(r=>tbody.appendChild(r));
-}
-window.addEventListener('DOMContentLoaded',()=>sortTable(1));
-</script>
-</body>
+        if (cb.checked) {
+          row
+            .classList
+            .add('pinned');
+          tbody.prepend(row);
+          if (!pinnedList.includes(id)) {
+            pinnedList.push(id);
+          }
+        } else {
+          row
+            .classList
+            .remove('pinned');
+          pinnedList = pinnedList.filter(x => x !== id);
+          tbody.append(row);
+        }
+
+        localStorage.setItem('pinnedShortcuts', JSON.stringify(pinnedList));
+        sortTable(1);
+      }
+
+      window.addEventListener('DOMContentLoaded', function () {
+        // Restore pinned rows
+        const pinnedList = JSON.parse(localStorage.getItem('pinnedShortcuts') || '[]');
+        const rows = [...document.querySelectorAll('#shortcuts tbody tr')];
+        const tbody = document.querySelector('#shortcuts tbody');
+
+        rows.forEach(r => {
+          const id = r
+            .children[0]
+            .innerText + '|' + r
+            .children[1]
+            .innerText;
+          if (pinnedList.includes(id)) {
+            r
+              .classList
+              .add('pinned');
+            r
+              .querySelector('input[type="checkbox"]')
+              .checked = true;
+            tbody.prepend(r);
+          }
+        });
+
+        sortTable(1);
+      });
+      function sortTable(col) {
+        const tbody = document.querySelector('#shortcuts tbody');
+        const rows = [...tbody.querySelectorAll('tr')];
+        const pinned = rows.filter(r => r.classList.contains('pinned'));
+        const normal = rows.filter(r => !r.classList.contains('pinned'));
+        normal.sort((a, b) => a.children[col].innerText.localeCompare(b.children[col].innerText));
+        [
+          ...pinned,
+          ...normal
+        ].forEach(r => tbody.appendChild(r));
+      }
+    </script>
+  </body>
 </html>
