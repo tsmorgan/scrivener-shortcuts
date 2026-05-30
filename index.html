@@ -9,6 +9,17 @@
         font-family: sans-serif;
         padding: 2rem;
       }
+      .capture-toggle {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+        width: fit-content;
+      }
+      .capture-toggle input {
+        width: auto;
+        margin: 0;
+      }
       input {
         padding: 0.5rem;
         width: 300px;
@@ -37,7 +48,11 @@
   </head>
   <body>
     <h1>Scrivener 3 Keyboard Shortcuts</h1>
-    <input id="filter" type="text" placeholder="Search shortcuts…" oninput="filterTable()"/>
+    <label class="capture-toggle" for="captureToggle">
+      <input id="captureToggle" type="checkbox"/>
+      Enable held shortcut filtering
+    </label>
+    <input id="filter" type="text" placeholder="Search shortcuts or hold a key combo…" oninput="filterTable()"/>
     <table id="shortcuts">
       <thead>
         <tr>
@@ -835,6 +850,156 @@
       </tbody>
     </table>
     <script>
+      let heldShortcutCanonical = '';
+      let comboCaptureEnabled = false;
+
+      function canonicalizeShortcut(shortcutText) {
+        const compact = shortcutText.replace(/\s+/g, '');
+        const hasCtrl = compact.includes('⌃');
+        const hasAlt = compact.includes('⌥');
+        const hasShift = compact.includes('⇧');
+        const hasCmd = compact.includes('⌘');
+        let keyPart = compact.replace(/[⌃⌥⇧⌘]/g, '');
+
+        // Handles entries like "⌘ ⌘" where command is both modifier and key.
+        if (!keyPart && compact.includes('⌘⌘')) {
+          keyPart = '⌘';
+        }
+
+        return `${hasCtrl
+          ? '⌃'
+          : ''}${hasAlt
+            ? '⌥'
+            : ''}${hasShift
+              ? '⇧'
+              : ''}${hasCmd
+                ? '⌘'
+                : ''}${keyPart.toUpperCase()}`;
+      }
+
+      function keyToShortcutSymbolFromEvent(evt) {
+        if (!evt) {
+          return '';
+        }
+        const {key, code, shiftKey} = evt;
+
+        if (key === 'ArrowUp') {
+          return '↑';
+        }
+        if (key === 'ArrowDown') {
+          return '↓';
+        }
+        if (key === 'ArrowLeft') {
+          return '←';
+        }
+        if (key === 'ArrowRight') {
+          return '→';
+        }
+        if (key === 'Enter') {
+          return '⮐';
+        }
+        if (key === 'Tab') {
+          return '⇥';
+        }
+        if (key === 'Escape') {
+          return 'Esc';
+        }
+        if (key === ' ') {
+          return '␠';
+        }
+
+        if (code && code.startsWith('Key')) {
+          return code
+            .slice(3)
+            .toUpperCase();
+        }
+
+        if (code && code.startsWith('Digit')) {
+          const digit = code.slice(5);
+          if (shiftKey) {
+            const shiftedDigits = {
+              '0': ')',
+              '1': '!',
+              '2': '@',
+              '3': '#',
+              '4': '$',
+              '5': '%',
+              '6': '^',
+              '7': '&',
+              '8': '*',
+              '9': '('
+            };
+            return shiftedDigits[digit] || digit;
+          }
+          return digit;
+        }
+
+        if (code) {
+          const unshiftedMap = {
+            Minus: '-',
+            Equal: '=',
+            BracketLeft: '[',
+            BracketRight: ']',
+            Backslash: '\\',
+            Semicolon: ';',
+            Quote: "'",
+            Comma: ',',
+            Period: '.',
+            Slash: '/',
+            Backquote: '`'
+          };
+          const shiftedMap = {
+            Minus: '_',
+            Equal: '+',
+            BracketLeft: '{',
+            BracketRight: '}',
+            Backslash: '|',
+            Semicolon: ':',
+            Quote: '"',
+            Comma: '<',
+            Period: '>',
+            Slash: '?',
+            Backquote: '~'
+          };
+          if (shiftKey && shiftedMap[code]) {
+            return shiftedMap[code];
+          }
+          if (unshiftedMap[code]) {
+            return unshiftedMap[code];
+          }
+        }
+
+        if (key.length === 1) {
+          return key.toUpperCase();
+        }
+
+        return '';
+      }
+
+      function buildHeldShortcutCanonical(evt) {
+        const keySymbol = keyToShortcutSymbolFromEvent(evt);
+        if (!keySymbol || ['Meta', 'Control', 'Alt', 'Shift'].includes(evt.key)) {
+          return '';
+        }
+
+        const ctrl = evt.ctrlKey
+          ? '⌃'
+          : '';
+        const alt = evt.altKey
+          ? '⌥'
+          : '';
+        const shift = evt.shiftKey
+          ? '⇧'
+          : '';
+        const cmd = evt.metaKey
+          ? '⌘'
+          : '';
+        if (!ctrl && !alt && !shift && !cmd) {
+          return '';
+        }
+        return `${ctrl}${alt}${shift}${cmd}${keySymbol}`;
+      }
+
       function filterTable() {
         const q = document
           .getElementById('filter')
@@ -845,9 +1010,14 @@
           const text = r
             .innerText
             .toLowerCase();
+          const shortcutCell = r
+            .children[0]
+            .innerText;
+          const matchesText = text.includes(q);
+          const matchesHeldShortcut = !heldShortcutCanonical || canonicalizeShortcut(shortcutCell) === heldShortcutCanonical;
           r
             .classList
-            .toggle('hide', !text.includes(q));
+            .toggle('hide', !(matchesText && matchesHeldShortcut));
         });
       }
       function togglePin(cb) {
@@ -904,7 +1074,51 @@
         });
 
         sortTable(1);
+        filterTable();
+
+        const captureToggle = document.getElementById('captureToggle');
+        comboCaptureEnabled = captureToggle.checked;
+        captureToggle.addEventListener('change', function () {
+          comboCaptureEnabled = captureToggle.checked;
+          if (!comboCaptureEnabled) {
+            heldShortcutCanonical = '';
+          }
+          filterTable();
+        });
       });
+
+      document.addEventListener('keydown', function (evt) {
+        if (!comboCaptureEnabled) {
+          return;
+        }
+        heldShortcutCanonical = buildHeldShortcutCanonical(evt);
+        if (heldShortcutCanonical) {
+          evt.preventDefault();
+        }
+        filterTable();
+      });
+
+      document.addEventListener('keyup', function (evt) {
+        if (!comboCaptureEnabled) {
+          return;
+        }
+        if (['Meta', 'Control', 'Alt', 'Shift'].includes(evt.key)) {
+          heldShortcutCanonical = '';
+          filterTable();
+          return;
+        }
+        heldShortcutCanonical = '';
+        filterTable();
+      });
+
+      window.addEventListener('blur', function () {
+        if (!comboCaptureEnabled) {
+          return;
+        }
+        heldShortcutCanonical = '';
+        filterTable();
+      });
+
       function sortTable(col) {
         const tbody = document.querySelector('#shortcuts tbody');
         const rows = [...tbody.querySelectorAll('tr')];
